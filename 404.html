@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal lost — Jameson Adler</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0e0d">
+  <script>
+    // This page is shown at any broken address, so point links at the site's home folder:
+    // "/" on Netlify or a custom domain, "/repo-name/" on GitHub Pages.
+    (function () {
+      var root = "/";
+      if (/\.github\.io$/.test(location.hostname)) {
+        var first = location.pathname.split("/")[1];
+        if (first) root = "/" + first + "/";
+      }
+      var base = document.createElement("base");
+      base.href = root;
+      document.head.appendChild(base);
+    })();
+  </script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="content/site.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="404">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="index.html" aria-label="Jameson Adler, home">
+        <svg class="wordmark__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M1.5 1.5h29v29h-29z" fill="none" stroke="currentColor" stroke-opacity=".45"/><path d="M9.5 20.5 16 9l6.5 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><path d="M10.5 24.5h11" stroke="currentColor" stroke-width="2.4"/></svg>
+        <span>Jameson Adler</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="books.html">Books</a>
+        <a href="preview.html">Previews</a>
+        <a href="log.html">Field Log</a>
+        <a href="index.html#about">About</a>
+        <a class="btn btn--ghost btn--small" href="index.html#dispatch">Join <span data-slot="dispatch-name">The Dispatch</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head gridded" style="border-bottom:0; padding-block: clamp(5rem, 14vw, 10rem)">
+      <div class="container">
+        <p class="kicker"><span class="kicker__num">404</span><span class="kicker__rule" aria-hidden="true"></span>No contact</p>
+        <h1 class="page-title">Signal Lost</h1>
+        <p class="page-lede">That page doesn't exist, or it's been redacted.</p>
+        <div class="btn-row" style="margin-top:2.25rem">
+          <a class="btn btn--primary" href="index.html">Back to base</a>
+          <a class="btn btn--ghost" href="books.html">See the books</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <a class="wordmark" href="index.html" aria-label="Jameson Adler, home">
+          <svg class="wordmark__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M1.5 1.5h29v29h-29z" fill="none" stroke="currentColor" stroke-opacity=".45"/><path d="M9.5 20.5 16 9l6.5 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><path d="M10.5 24.5h11" stroke="currentColor" stroke-width="2.4"/></svg>
+          <span>Jameson Adler</span>
+        </a>
+        <p class="site-footer__tag" data-slot="footer-tagline">Military thrillers.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="books.html">Books</a>
+        <a href="preview.html">Previews</a>
+        <a href="log.html">Field Log</a>
+        <a href="index.html#about">About</a>
+        <span class="site-footer__social" data-slot="footer-social"></span>
+      </nav>
+      <p class="site-footer__legal"><span>© <span data-year>2026</span> Jameson Adler. All rights reserved.</span></p>
+    </div>
+  </footer>
+</body>
+</html>

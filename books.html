@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books — Jameson Adler</title>
+  <meta name="description" content="Every Jameson Adler military thriller, in reading order, with Amazon and Kindle Unlimited links and early previews.">
+  <meta name="robots" content="noindex"><!-- keeps search engines away while the content is placeholder; delete at launch -->
+  <meta name="theme-color" content="#0b0e0d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jameson Adler">
+  <meta property="og:title" content="The Books — Jameson Adler">
+  <meta property="og:description" content="Every Jameson Adler military thriller, in reading order.">
+  <meta property="og:image" content="https://adthocro123.github.io/jameson-adler-site/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="content/site.js" defer></script>
+  <script src="content/books.js" defer></script>
+  <script src="content/log.js" defer></script>
+  <script src="content/previews.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body data-page="books">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="index.html" aria-label="Jameson Adler, home">
+        <svg class="wordmark__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M1.5 1.5h29v29h-29z" fill="none" stroke="currentColor" stroke-opacity=".45"/><path d="M9.5 20.5 16 9l6.5 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><path d="M10.5 24.5h11" stroke="currentColor" stroke-width="2.4"/></svg>
+        <span>Jameson Adler</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span class="sr-only">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="books.html" aria-current="page">Books</a>
+        <a href="preview.html">Previews</a>
+        <a href="log.html">Field Log</a>
+        <a href="index.html#about">About</a>
+        <a class="btn btn--ghost btn--small" href="#dispatch">Join <span data-slot="dispatch-name">The Dispatch</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head gridded">
+      <div class="container">
+        <p class="kicker"><span class="kicker__num">01</span><span class="kicker__rule" aria-hidden="true"></span>Bookshelf</p>
+        <h1 class="page-title">The Books</h1>
+        <p class="page-lede">Every Jameson Adler novel in reading order, with Amazon links, Kindle Unlimited availability and early previews of what's next.</p>
+      </div>
+    </header>
+    <div class="container">
+      <div class="book-list" data-slot="book-list"></div>
+    </div>
+  </main>
+
+  <section class="dispatch gridded" id="dispatch" aria-labelledby="dispatch-title">
+    <div class="container dispatch__inner">
+      <div>
+        <p class="kicker kicker--accent"><span class="kicker__dot" aria-hidden="true"></span>Newsletter</p>
+        <h2 class="dispatch__title" id="dispatch-title" data-slot="dispatch-name">The Dispatch</h2>
+        <p class="dispatch__pitch" data-slot="dispatch-pitch">New releases, cover reveals and early chapters, plus the odd note from the writing desk. Only when there's news. Unsubscribe anytime.</p>
+      </div>
+      <form class="signup" data-signup novalidate>
+        <label class="signup__label" for="signup-email">Email address</label>
+        <div class="signup__row">
+          <input class="signup__input" id="signup-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn btn--primary" type="submit">Subscribe</button>
+        </div>
+        <p class="signup__status" role="status" aria-live="polite"></p>
+        <p class="signup__fine">No spam, ever. One click to unsubscribe.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <a class="wordmark" href="index.html" aria-label="Jameson Adler, home">
+          <svg class="wordmark__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M1.5 1.5h29v29h-29z" fill="none" stroke="currentColor" stroke-opacity=".45"/><path d="M9.5 20.5 16 9l6.5 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/><path d="M10.5 24.5h11" stroke="currentColor" stroke-width="2.4"/></svg>
+          <span>Jameson Adler</span>
+        </a>
+        <p class="site-footer__tag" data-slot="footer-tagline">Military thrillers.</p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="books.html">Books</a>
+        <a href="preview.html">Previews</a>
+        <a href="log.html">Field Log</a>
+        <a href="index.html#about">About</a>
+        <span class="site-footer__social" data-slot="footer-social"></span>
+      </nav>
+      <p class="site-footer__legal"><span>© <span data-year>2026</span> Jameson Adler. All rights reserved.</span><a href="#">Back to top ↑</a></p>
+    </div>
+  </footer>
+</body>
+</html>

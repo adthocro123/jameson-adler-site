@@ -1,0 +1,4 @@
+Put book cover images here (JPG or PNG), then point to them in content/books.js, e.g.
+  cover: "assets/covers/black-signal.jpg",
+
+The Kindle cover uploaded to KDP (1600 x 2560) fits perfectly.
