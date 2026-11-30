@@ -7,30 +7,23 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0e0d">
   <script>
-    // This page is shown at any broken address, so point links at the site's home folder:
-    // "/" on Netlify or a custom domain, "/repo-name/" on GitHub Pages.
+    // This page shows up at any broken address, so load everything from the site's
+    // home folder: "/" on Netlify or a custom domain, "/repo-name/" on GitHub Pages.
     (function () {
       var root = "/";
       if (/\.github\.io$/.test(location.hostname)) {
         var first = location.pathname.split("/")[1];
         if (first) root = "/" + first + "/";
       }
-      var base = document.createElement("base");
-      base.href = root;
-      document.head.appendChild(base);
+      window.SITE_ROOT = root;
+      document.write('<base href="' + root + '"><link rel="stylesheet" href="' + root + 'assets/css/style.css"><link rel="icon" href="' + root + 'assets/img/favicon.svg" type="image/svg+xml">');
     })();
   </script>
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="content/site.js" defer></script>
-  <script src="assets/js/site.js" defer></script>
 </head>
 <body data-page="404">
-  <a class="skip-link" href="#main">Skip to content</a>
-
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="wordmark" href="index.html" aria-label="Jameson Adler, home">
@@ -83,5 +76,8 @@
       <p class="site-footer__legal"><span>© <span data-year>2026</span> Jameson Adler. All rights reserved.</span></p>
     </div>
   </footer>
+  <script>
+    document.write('<script src="' + SITE_ROOT + 'content/site.js"><\/script><script src="' + SITE_ROOT + 'assets/js/site.js"><\/script>');
+  </script>
 </body>
 </html>
