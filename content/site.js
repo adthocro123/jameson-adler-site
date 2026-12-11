@@ -4,13 +4,14 @@
    Change the words between the quotes. Keep the quotes, commas and brackets.
    A link left as "" (empty) simply doesn't show up.
 
-   EVERYTHING BELOW IS SAMPLE TEXT. Swap in the real thing before launch.
+   The tagline and the About text are drafts written to fit Project
+   Vitruvian. Rewrite them in your own words before launch.
    ========================================================================== */
 
 window.SITE = {
   penName: "Jameson Adler",
   genre: "Military thrillers",
-  tagline: "Small teams. Bad intel. No way out but through.",
+  tagline: "Proxy wars. Black programs. Soldiers who don't officially exist.",
 
   // Amazon author page. Set one up free at https://author.amazon.com
   amazonAuthorPage: "",
@@ -18,8 +19,8 @@ window.SITE = {
   // The About section on the home page. One paragraph per line, in quotes.
   // *italic*, **bold** and [links](log.html) work here.
   about: [
-    "Jameson Adler writes military thrillers built on the details: the gear, the radio discipline, the long hours of waiting before the few minutes when everything goes wrong. His stories follow small teams working at the edge of the map, and the people who have to live with what happens there.",
-    "He's deep in the next book of *The Calder Files* right now, and logging the work, good days and bad, in the [Field Log](log.html).",
+    "Jameson Adler writes military thrillers about the wars that never made the evening news: proxy fights on forgotten borders, programs that were never on the books, and the soldiers left to carry them.",
+    "[*Project Vitruvian*](books.html#project-vitruvian) is his first novel.",
     "For release news, cover reveals and early chapters, join [The Dispatch](#dispatch).",
   ],
 

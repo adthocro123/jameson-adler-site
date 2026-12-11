@@ -1,7 +1,8 @@
 /* ==========================================================================
    BOOKS
    --------------------------------------------------------------------------
-   One { ... } block per book, in reading order. Copy a block to add a book.
+   One { ... } block per book, in reading order. To add a book, copy the
+   whole block below (from { to },) and paste it underneath.
 
    id             short name used in links: lowercase-with-dashes
    title          the book's title
@@ -10,7 +11,7 @@
    status         "available" | "preorder" | "coming-soon" | "in-progress"
    release        shown on the badge: "2027", "Spring 2027", "March 4, 2027"
    hook           one-line pitch
-   blurb          back-cover copy, one paragraph per line
+   blurb          back-cover copy between backticks, one paragraph per line
    cover          "assets/covers/your-cover.jpg", or "" for a typographic cover
    coverTone      colour of the typographic cover: steel, olive, rust, sand, navy, black
    links          amazon (main link), plus paperback / hardcover / audiobook if separate
@@ -18,68 +19,32 @@
    featured       true puts this book in the big spot on the home page
    classified     true hides the title and shows a CLASSIFIED cover
 
-   EVERYTHING BELOW IS SAMPLE CONTENT. The titles, characters and blurbs are
-   invented placeholders. Search for REPLACE-ME to find the fake links.
+   Once Project Vitruvian is on Amazon: paste its link into amazon below and
+   change status to "available". The site then shows "Out now" and a
+   "Buy on Amazon" button everywhere the book appears.
    ========================================================================== */
 
 window.BOOKS = [
   {
-    id: "black-signal",
-    title: "Black Signal",
-    series: "The Calder Files",
-    seriesNumber: 1,
-    status: "available",
+    id: "project-vitruvian",
+    title: "Project Vitruvian",
+    series: "",
+    status: "coming-soon",
     release: "",
-    hook: "One intercepted transmission. Eleven names. Forty-eight hours before every one of them disappears.",
-    blurb: [
-      "The signal lasted nine seconds: a list of eleven names, broadcast in the clear from somewhere it shouldn't exist. By morning, two of the people on it are dead.",
-      "Wade Calder left the Army to get away from lists like this one. But his name is number seven, and whoever is working through the rest of them seems to know exactly how he thinks.",
-      "No backup. No clearance. No one he can trust. Calder has forty-eight hours to find the source of the signal before it finishes the count.",
-    ],
-    cover: "",
-    coverTone: "steel",
+    hook: "The CIA built the perfect soldier, then erased him. Now it wants him back.",
+    blurb: `
+Thaddeus "Thad" Reynolds was built in a government lab in 1968 as part of an experimental super-soldier program. He and eight others were called Vitruvians, the perfect soldiers. By 1975, Thad was the last surviving Vitruvian, and his legal existence was erased in a CIA cover-up when the program came under threat of a congressional investigation and public exposure.
+Eight years later, he is a gun for hire guarding fuel convoys on the Angolan border under a borrowed name when Walter Strake, the CIA handler who ran the program that made him, tracks him down to a hotel in Rundu. Strake wants proof of a secret Soviet weapons program, and he knows the exact bait to make Thad go after it. The Soviets took the body of Leon Kovacs, the friend Thad left behind on a Laotian ridge ten years ago, and they may not have been finished with him.
+Set during one of the most volatile years of the 1980s, *Project Vitruvian* is a globe-trotting Cold War technothriller that takes Thad from the border wars of Southern Africa, back to American soil for the first time in fifteen years, and behind the Iron Curtain in East Germany.
+    `,
+    cover: "assets/covers/project-vitruvian.jpg",
     links: {
-      amazon: "https://www.amazon.com/dp/REPLACE-ME",
+      amazon: "",
       paperback: "",
       hardcover: "",
       audiobook: "",
     },
-    kindleUnlimited: true,
-    featured: true,
-  },
-
-  {
-    id: "dead-ground",
-    title: "Dead Ground",
-    series: "The Calder Files",
-    seriesNumber: 2,
-    status: "coming-soon",
-    release: "2027",
-    hook: "Every map has blind spots. A recon team just vanished into one.",
-    blurb: [
-      "In military terms, dead ground is terrain you can't see from where you stand: the fold in the hills, the gully below the ridge, the place an enemy can move unseen.",
-      "Recon Team Saber was sent to watch a valley that wasn't supposed to matter. Six hours after their last check-in, they were gone. No bodies. No wreckage. No record they were ever there.",
-      "Wade Calder knew one of the men on that team. And he knows the official story, that Saber never existed, is only the first lie.",
-    ],
-    cover: "",
-    coverTone: "olive",
-    links: {
-      amazon: "",
-    },
     kindleUnlimited: false,
-  },
-
-  {
-    id: "book-three",
-    title: "",
-    classified: true,
-    series: "The Calder Files",
-    seriesNumber: 3,
-    status: "in-progress",
-    release: "",
-    hook: "Details are classified. Subscribers to The Dispatch hear first.",
-    blurb: "",
-    cover: "",
-    links: {},
+    featured: true,
   },
 ];

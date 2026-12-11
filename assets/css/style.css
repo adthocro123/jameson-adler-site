@@ -547,6 +547,7 @@ button { cursor: pointer; }
   align-items: start;
   gap: clamp(2.5rem, 5vw, 4.5rem);
 }
+.log-layout--single { grid-template-columns: minmax(0, 1fr); max-width: 52rem; }
 
 .wip-stack { display: grid; gap: 1rem; }
 
@@ -725,6 +726,25 @@ button { cursor: pointer; }
   letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--muted);
 }
+
+/* Home page, when there's only one book: its pitch beside the blurb */
+.book-solo {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+.book-solo__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.5rem + 2.2vw, 3.25rem);
+  font-weight: 700; line-height: 0.95;
+  text-transform: uppercase;
+}
+.book-solo__title a { text-decoration: none; }
+.book-solo__title a:hover { color: var(--accent); }
+.book-solo__hook { margin-top: 1.5rem; font-size: 1.3rem; font-weight: 500; line-height: 1.45; }
+.book-solo .btn-row { margin-top: 2rem; }
+.book-solo__blurb { max-width: 40rem; color: var(--text-2); font-size: 1.12rem; }
 
 /* 15. FIELD LOG PAGE ======================================================= */
 
@@ -1023,7 +1043,8 @@ button { cursor: pointer; }
 
 @media (max-width: 60rem) {
   .log-layout,
-  .about { grid-template-columns: minmax(0, 1fr); }
+  .about,
+  .book-solo { grid-template-columns: minmax(0, 1fr); }
   .dossier { max-width: 32rem; }
 }
 

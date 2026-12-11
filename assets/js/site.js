@@ -36,7 +36,7 @@
     return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   }
   function fill(sel, html) { const el = $(sel); if (el) el.innerHTML = html; return el; }
-  function setText(sel, text) { if (text) $$(sel).forEach((el) => { el.textContent = text; }); }
+  function setText(sel, text) { if (text) $$(sel).forEach((el) => { el.textContent = smarten(text); }); }
   function cap(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
   function slug(s) {
     return String(s || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
@@ -270,6 +270,22 @@
     </article>`;
   }
 
+  function bookSolo(b) {
+    const blurb = Array.isArray(b.blurb) ? b.blurb.join("\n") : String(b.blurb || "");
+    const href = `books.html#${encodeURIComponent(b.id)}`;
+    const own = previewsFor(b).find((x) => !x.spoilers);
+    return `<article class="book-solo">
+      <div class="book-solo__brief">
+        ${seriesLine(b) ? `<p class="book-row__series">${esc(seriesLine(b))}</p>` : ""}
+        <h3 class="book-solo__title"><a href="${esc(href)}">${titleHTML(b)}</a></h3>
+        <div class="book-row__status">${statusBadge(b)}${b.kindleUnlimited ? kuNote() : ""}</div>
+        ${b.hook ? `<p class="book-solo__hook">${inline(b.hook)}</p>` : ""}
+        <div class="btn-row">${buyButtons(b)}${own ? `<a class="btn btn--ghost" href="${esc(previewUrl(own))}">Read the ${esc(own.label.toLowerCase())}</a>` : ""}</div>
+      </div>
+      ${blurb ? `<div class="prose book-solo__blurb">${renderProse(blurb)}</div>` : ""}
+    </article>`;
+  }
+
   function releaseHTML(b) {
     const own = previewsFor(b).find((x) => !x.spoilers);
     const next = PREVIEWS.find((p) => p.book !== b.id && !p.spoilers);
@@ -394,12 +410,15 @@
     const published = BOOKS.filter((b) => b.status === "available").length;
     const working = BOOKS.length - published;
     const latest = BOOKS.filter((b) => b.status === "available" && !b.classified).slice(-1)[0];
+    const debut = BOOKS.find((b) => !b.classified && b.title);
+    const bookLink = (b) => `<a href="books.html#${esc(encodeURIComponent(b.id))}"><em>${esc(b.title)}</em></a>`;
     const rows = [
       ["Pen name", esc(PEN)],
       ["Genre", esc(SITE.genre || "Military thrillers")],
       ["Published", published ? `${published} novel${published === 1 ? "" : "s"}` : "First novel on the way"],
-      working ? ["In the works", String(working)] : null,
-      latest ? ["Latest", `<a href="books.html#${esc(encodeURIComponent(latest.id))}">${esc(latest.title)}</a>`] : null,
+      published && working ? ["In the works", String(working)] : null,
+      latest ? ["Latest", bookLink(latest)] : null,
+      !published && debut ? ["Debut", bookLink(debut)] : null,
     ].filter(Boolean);
     const links = [];
     if (SITE.amazonAuthorPage) links.push({ label: "Amazon author page", url: SITE.amazonAuthorPage });
@@ -428,12 +447,25 @@
       $(".hero")?.classList.add("hero--solo");
     }
 
-    fill("[data-slot=books]", BOOKS.length ? BOOKS.map(bookCard).join("") : empty("The first book is on its way."));
+    // With a single book, a grid of one card looks empty, so show its blurb instead.
+    if (BOOKS.length === 1 && featured === BOOKS[0]) {
+      setText("#books-title", "The Book");
+      $("#books .section-lede")?.setAttribute("hidden", "");
+      $("#books .link-arrow")?.setAttribute("hidden", "");
+      fill("[data-slot=books]", bookSolo(featured));
+      $("[data-slot=books]")?.classList.replace("book-grid", "book-solo-wrap");
+    } else {
+      fill("[data-slot=books]", BOOKS.length ? BOOKS.map(bookCard).join("") : empty("The first book is on its way."));
+    }
 
     if (PREVIEWS.length) fill("[data-slot=previews]", PREVIEWS.slice(0, 4).map(fileCard).join(""));
     else $("#previews")?.setAttribute("hidden", "");
 
-    fill("[data-slot=wip]", WIP.length ? WIP.map(wipCard).join("") : empty("Nothing on the desk right now."));
+    if (WIP.length) fill("[data-slot=wip]", WIP.map(wipCard).join(""));
+    else {
+      $("[data-slot=wip]")?.parentElement.remove();
+      $(".log-layout")?.classList.add("log-layout--single");
+    }
     const entries = logEntries();
     fill("[data-slot=log-latest]", entries.length ? entries.slice(0, 3).map(logItem).join("") : `<li>${empty("The first log entry is on its way.")}</li>`);
 
@@ -448,7 +480,8 @@
 
   function renderLog() {
     const entries = logEntries();
-    fill("[data-slot=wip]", WIP.length ? WIP.map(wipCard).join("") : empty("Nothing on the desk right now."));
+    if (WIP.length) fill("[data-slot=wip]", WIP.map(wipCard).join(""));
+    else $$(".log-page__side > .kicker, .log-page__side [data-slot=wip]").forEach((el) => el.remove());
     fill("[data-slot=log-stats]", entries.length ? logStats(entries) : "");
 
     const holder = $("[data-slot=entries]");
@@ -705,6 +738,26 @@
     document.body.prepend(note);
   }
 
+  // The Field Log and Previews stay out of sight until they have something in
+  // them, then appear by themselves. On the home page the numbered sections
+  // (01, 02...) are renumbered to match what's showing.
+  function hideEmptySections() {
+    const empty = {
+      "log.html": "LOG" in window && !LOG.length && !WIP.length,
+      "preview.html": "PREVIEWS" in window && !PREVIEWS.length,
+    };
+    Object.entries(empty).forEach(([file, isEmpty]) => {
+      if (!isEmpty) return;
+      $$(`.site-nav a[href^="${file}"]:not([aria-current]), .site-footer__nav a[href^="${file}"]`).forEach((a) => { a.hidden = true; });
+      $$(`.section .link-arrow[href^="${file}"]`).forEach((a) => a.closest(".section")?.setAttribute("hidden", ""));
+    });
+    $$("main > .section:not([hidden]) .section-head .kicker__num").forEach((el, i) => { el.textContent = pad(i + 1); });
+    const order = ["books.html", "preview.html", "log.html"].filter((file) => !empty[file]);
+    const own = { books: "books.html", preview: "preview.html", log: "log.html" }[PAGE];
+    const num = $(".page-head .kicker__num");
+    if (num && order.includes(own)) num.textContent = pad(order.indexOf(own) + 1);
+  }
+
   // Content is drawn after the page loads, so jump to #anchors ourselves.
   function jumpToHash() {
     let id = "";
@@ -730,5 +783,6 @@
   } catch (err) {
     console.error("[site] Couldn't build this page:", err);
   }
+  hideEmptySections();
   jumpToHash();
 })();

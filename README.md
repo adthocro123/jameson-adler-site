@@ -19,6 +19,8 @@ Double-click **`index.html`** to open it in your browser. It works offline, thou
 | Previews | `preview.html` | A reader for prologues and epilogues. Epilogues sit behind a spoiler warning. Readers can switch to light "paper" mode and change the text size. |
 | Field Log | `log.html` | The writing log, plus progress meters for books in progress |
 
+**Field Log and Previews hide until they have something in them.** While their lists are empty, they stay out of the menus and off the home page. Add the first log entry or preview and they appear by themselves.
+
 The newsletter sign-up (**The Dispatch**) is at the bottom of every page.
 
 ---
@@ -68,11 +70,11 @@ Second paragraph.
   },
 ```
 
-Then update `current` in the progress meter at the top of the same file. Entries are sorted by date and numbered (LOG 001, LOG 002...) automatically.
+If you're tracking a book in progress, add a progress meter to `WORK_IN_PROGRESS` in the same file (there's a template at the top) and update its `current` number as you go. Entries are sorted by date and numbered (LOG 001, LOG 002...) automatically.
 
 ### Add or change a book
 
-Copy one of the `{ ... }` blocks in `content/books.js`. Here's what the main fields do:
+Copy the `{ ... }` block in `content/books.js` and paste it underneath. Here's what the main fields do:
 
 - `status`: `"available"`, `"preorder"`, `"coming-soon"` or `"in-progress"`
 - `release`: text for the badge, like `"Spring 2027"` or `"March 4, 2027"`
@@ -81,7 +83,7 @@ Copy one of the `{ ... }` blocks in `content/books.js`. Here's what the main fie
 - `featured: true` puts the book in the big spot on the home page
 - `classified: true` hides the title behind a CLASSIFIED cover, for unannounced books
 
-**Covers:** put the image in `assets/covers/` and set `cover: "assets/covers/black-signal.jpg"`. The Kindle cover you upload to KDP (1600 × 2560) fits exactly. Until a book has one, the site draws a clean typographic cover, and `coverTone` sets its color: `steel`, `olive`, `rust`, `sand`, `navy` or `black`.
+**Covers:** put the image in `assets/covers/` and set `cover: "assets/covers/book-two.jpg"` (Project Vitruvian's cover is already there). The Kindle cover you upload to KDP (1600 × 2560) fits exactly. Shrink big files to about 1000 pixels wide first, so the page loads fast on phones. Until a book has one, the site draws a clean typographic cover, and `coverTone` sets its color: `steel`, `olive`, `rust`, `sand`, `navy` or `black`.
 
 **Amazon links:** the short form is `https://www.amazon.com/dp/ASIN` (the ASIN is listed under "Product details" on the Amazon page). Readers outside the US can use a free universal link from [Books2Read](https://books2read.com), which sends each reader to their own country's Amazon store.
 
@@ -128,9 +130,10 @@ Cloudflare Pages also hosts sites like this for free.
 
 ## Before launch
 
-- [ ] Replace **all** sample content. The books, characters, blurbs, log entries, excerpts, bio and tagline are placeholders.
-- [ ] Add real Amazon links (search the `content` folder for `REPLACE-ME`)
-- [ ] Add cover images to `assets/covers/`
+- [x] Project Vitruvian's title, cover and blurb
+- [ ] Rewrite the tagline and About text (`content/site.js`) and the book's one-line `hook` (`content/books.js`) in your own words. They're drafts written to fit the book.
+- [ ] Add the Amazon link to Project Vitruvian and switch its `status` to `"available"` (or `"preorder"`), and set `kindleUnlimited: true` if it's in KU
+- [ ] Write the first Field Log entry (optional; the log stays hidden until then)
 - [ ] Connect the newsletter and test it with a real email address
 - [ ] Add the Amazon author page and socials in `content/site.js`
 - [ ] Check every page on a phone
