@@ -41,12 +41,30 @@
   const added = [];
   const add = (el) => { head.appendChild(el); added.push(el); return el; };
 
-  // Hide Squarespace's own page (it comes back while you edit in Squarespace)
-  // and undo the few Squarespace theme styles that would leak into the design.
+  // Hide Squarespace's own page. It comes back while you edit in Squarespace.
+  // In the Squarespace editor it is see-through instead of removed: the Edit
+  // button does nothing on a page that has been removed.
+  const hide = document.createElement("style");
+  hide.textContent = `
+    body:not(.sqs-edit-mode) #siteWrapper { display: none !important; }
+    body.sqs-edit-mode:not(.sqs-edit-mode-active) #siteWrapper {
+      position: fixed !important; inset: 0 !important; overflow: hidden !important;
+      z-index: -1 !important; opacity: 0 !important; pointer-events: none !important;
+    }
+    body.sqs-edit-mode-active [data-ja] { display: none !important; }`;
+  add(hide);
+
+  // The design's styles. They're switched off while you edit in Squarespace,
+  // so they don't restyle Squarespace's own page.
+  const styles = [];
+  const syncStyles = () => {
+    const media = document.body.classList.contains("sqs-edit-mode-active") ? "not all" : "";
+    for (const el of styles) if (el.media !== media) el.media = media;
+  };
+
+  // Undo the few Squarespace theme styles that would leak into the design.
   const style = document.createElement("style");
   style.textContent = `
-    body:not(.sqs-edit-mode-active) #siteWrapper { display: none !important; }
-    body.sqs-edit-mode-active [data-ja] { display: none !important; }
     html { background: #0b0e0d; font-size: 100%; }
     html[data-theme="paper"] { background: #f3efe5; }
     :where([data-ja]) { overflow-wrap: normal; }
@@ -63,7 +81,7 @@
       -webkit-backface-visibility: visible; backface-visibility: visible;
       transition: background-color 0.2s, border-color 0.2s, color 0.2s;
     }`;
-  add(style);
+  styles.push(add(style));
 
   const abs = (url) => new URL(url, BASE).href;
 
@@ -98,7 +116,7 @@
     el.onload = el.onerror = resolve;
     done(el);
   });
-  const addCss = (href) => load(Object.assign(document.createElement("link"), { rel: "stylesheet", href }), add);
+  const addCss = (href) => load(Object.assign(document.createElement("link"), { rel: "stylesheet", href }), (el) => styles.push(add(el)));
   const addScript = (src) => load(Object.assign(document.createElement("script"), { src, async: false }), add);
 
   const parsed = new Promise((resolve) => {
@@ -122,6 +140,8 @@
     for (const href of scripts) add(Object.assign(document.createElement("link"), { rel: "preload", as: "script", href }));
 
     await parsed;
+    syncStyles();
+    new MutationObserver(syncStyles).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     await Promise.race([Promise.all(css), new Promise((r) => setTimeout(r, 3000))]);
 
     // Put the page in, ahead of Squarespace's hidden one.
