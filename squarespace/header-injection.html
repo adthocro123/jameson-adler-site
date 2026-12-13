@@ -1,0 +1,155 @@
+<!--
+  JAMESON ADLER: the custom site on Squarespace
+  ---------------------------------------------------------------------------
+  Paste everything in this file into Squarespace:
+    Pages panel → Website Tools → Code Injection → HEADER box → Save
+
+  It shows the custom design on four Squarespace pages, which must exist
+  (blank pages are fine):   /   /books   /previews   /field-log
+  Every other Squarespace page is left exactly as it is.
+
+  The design, books, previews and log entries load from the GitHub Pages
+  copy of the site, so keep editing content/*.js on GitHub as before.
+  Changes reach Squarespace within about 10 minutes.
+-->
+<script>
+(() => {
+  "use strict";
+
+  // The GitHub Pages copy of the site. Everything is loaded from here.
+  const BASE = "https://adthocro123.github.io/jameson-adler-site/";
+
+  // Squarespace page address → page of the custom site. Each address on the
+  // left must be a real Squarespace page. If you change one there, change it here.
+  const PAGES = {
+    "/": "index.html",
+    "/books": "books.html",
+    "/previews": "preview.html",
+    "/field-log": "log.html",
+  };
+
+  /* ------------------------------------------------------------------------ */
+
+  const path = (location.pathname.replace(/\/+$/, "") || "/").toLowerCase();
+  const file = PAGES[path];
+  if (!file) return; // not one of the custom pages: leave Squarespace alone
+
+  const ROUTES = {}; // "books.html" → "/books", for the site's own links
+  for (const [url, page] of Object.entries(PAGES)) ROUTES[page] ??= url;
+
+  const head = document.head;
+  const added = [];
+  const add = (el) => { head.appendChild(el); added.push(el); return el; };
+
+  // Hide Squarespace's own page (it comes back while you edit in Squarespace)
+  // and undo the few Squarespace theme styles that would leak into the design.
+  const style = document.createElement("style");
+  style.textContent = `
+    body:not(.sqs-edit-mode-active) #siteWrapper { display: none !important; }
+    body.sqs-edit-mode-active [data-ja] { display: none !important; }
+    html { background: #0b0e0d; font-size: 100%; }
+    html[data-theme="paper"] { background: #f3efe5; }
+    :where([data-ja]) { overflow-wrap: normal; }
+    :where([data-ja], [data-ja] *):is(h1, h2, h3, h4, p) {
+      font-family: revert; font-style: revert; font-weight: revert; font-size: revert;
+      line-height: revert; letter-spacing: revert; text-transform: revert; color: revert;
+    }
+    :where([data-ja], [data-ja] *):is(a) { text-decoration-line: revert; }
+    :where([data-ja]) p a { color: inherit; }
+    :where([data-ja]) li > :first-child::before { white-space: inherit; }
+    :where([data-ja] *):is(hr) { box-sizing: border-box; height: auto; }
+    :is(html, #ja-boost) [data-ja] .btn {
+      position: static; opacity: 1; border-width: 1px; border-style: solid;
+      -webkit-backface-visibility: visible; backface-visibility: visible;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }`;
+  add(style);
+
+  const abs = (url) => new URL(url, BASE).href;
+
+  // The site links to "books.html", "preview.html?book=..." and so on.
+  // Those become Squarespace addresses; other relative files (images) load
+  // from GitHub Pages.
+  const fixUrl = (url) => {
+    if (!url || /^(#|\/|[a-z][a-z\d+.-]*:)/i.test(url)) return url;
+    const m = /^(?:\.\/)?([\w.-]+\.html)([?#].*)?$/i.exec(url);
+    if (m && ROUTES[m[1]]) return ROUTES[m[1]] + (m[2] || "");
+    return abs(url);
+  };
+  const fixLinks = () => {
+    for (const a of document.querySelectorAll("a[data-ja][href], [data-ja] a[href]")) {
+      const href = a.getAttribute("href");
+      const fixed = fixUrl(href);
+      if (fixed !== href) a.setAttribute("href", fixed);
+    }
+    for (const img of document.querySelectorAll("[data-ja] img[src]")) {
+      const src = img.getAttribute("src");
+      const fixed = fixUrl(src);
+      if (fixed !== src) img.setAttribute("src", fixed);
+    }
+  };
+  // A click that lands before the links are rewritten still goes to the right page.
+  const onClick = (e) => {
+    const a = e.target.closest?.("a[data-ja][href], [data-ja] a[href]");
+    if (a) a.setAttribute("href", fixUrl(a.getAttribute("href")));
+  };
+
+  const load = (el, done) => new Promise((resolve) => {
+    el.onload = el.onerror = resolve;
+    done(el);
+  });
+  const addCss = (href) => load(Object.assign(document.createElement("link"), { rel: "stylesheet", href }), add);
+  const addScript = (src) => load(Object.assign(document.createElement("script"), { src, async: false }), add);
+
+  const parsed = new Promise((resolve) => {
+    if (document.readyState !== "loading") resolve();
+    else document.addEventListener("readystatechange", resolve, { once: true });
+  });
+
+  const go = async () => {
+    const res = await fetch(BASE + file);
+    if (!res.ok) throw new Error(`${BASE + file} answered ${res.status}`);
+    const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+
+    // The page's stylesheets, its early inline scripts (the reader's paper
+    // mode) and its scripts, fetched now and run in order below.
+    const css = [...doc.querySelectorAll('link[rel~="stylesheet"][href]')]
+      .map((link) => addCss(abs(link.getAttribute("href"))));
+    for (const s of doc.head.querySelectorAll("script:not([src])")) {
+      if (!/document\.write/.test(s.textContent)) add(Object.assign(document.createElement("script"), { textContent: s.textContent }));
+    }
+    const scripts = [...doc.querySelectorAll("script[src]")].map((s) => abs(s.getAttribute("src")));
+    for (const href of scripts) add(Object.assign(document.createElement("link"), { rel: "preload", as: "script", href }));
+
+    await parsed;
+    await Promise.race([Promise.all(css), new Promise((r) => setTimeout(r, 3000))]);
+
+    // Put the page in, ahead of Squarespace's hidden one.
+    const before = document.body.firstChild;
+    for (const node of [...doc.body.children]) {
+      if (node.tagName === "SCRIPT") continue;
+      node.setAttribute("data-ja", "");
+      document.body.insertBefore(node, before);
+    }
+    for (const [key, value] of Object.entries(doc.body.dataset)) document.body.dataset[key] = value;
+    document.addEventListener("click", onClick, true);
+    document.addEventListener("auxclick", onClick, true);
+
+    // Content files first, then fix their image paths, then the site script.
+    const isContent = (src) => src.startsWith(BASE + "content/");
+    await Promise.all(scripts.filter(isContent).map(addScript));
+    for (const book of Array.isArray(window.BOOKS) ? window.BOOKS : []) {
+      if (book && book.cover) book.cover = fixUrl(book.cover);
+    }
+    if (window.SITE && window.SITE.photo) window.SITE.photo = fixUrl(window.SITE.photo);
+    for (const src of scripts.filter((s) => !isContent(s))) await addScript(src);
+    fixLinks();
+  };
+
+  go().catch((err) => {
+    console.error("[Jameson Adler site] Couldn't load the custom page, so Squarespace's own page is showing instead.", err);
+    added.forEach((el) => el.remove());
+    document.querySelectorAll("[data-ja]").forEach((el) => el.remove());
+  });
+})();
+</script>

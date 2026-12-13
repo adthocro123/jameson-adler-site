@@ -128,6 +128,12 @@ Cloudflare Pages also hosts sites like this for free.
 
 ---
 
+## On Squarespace
+
+The site can also run on Squarespace (Core plan or higher). One paste into Squarespace's Code Injection puts the custom design on four blank Squarespace pages. Everything still loads from GitHub Pages, so editing works exactly as above. The steps are in [`squarespace/README.md`](squarespace/README.md).
+
+---
+
 ## Before launch
 
 - [x] Project Vitruvian's title, cover and blurb
@@ -137,4 +143,4 @@ Cloudflare Pages also hosts sites like this for free.
 - [ ] Connect the newsletter and test it with a real email address
 - [ ] Add the Amazon author page and socials in `content/site.js`
 - [ ] Check every page on a phone
-- [ ] Let Google in: delete the `<meta name="robots" content="noindex">` line from `index.html`, `books.html`, `log.html` and `preview.html`
+- [ ] Let Google in: delete the `<meta name="robots" content="noindex">` line from `index.html`, `books.html`, `log.html` and `preview.html`. **On Squarespace, skip this:** keep those lines so the github.io copy stays out of Google, and use Squarespace's own SEO settings instead.
